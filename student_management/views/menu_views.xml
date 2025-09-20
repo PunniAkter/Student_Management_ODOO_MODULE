@@ -1,0 +1,17 @@
+<!-- student_management/views/menu_views.xml -->
+<odoo>
+    <!-- Root menu -->
+    <menuitem id="menu_student_root" name="Student Management" sequence="10"/>
+
+    <!-- Students menu -->
+    <menuitem id="menu_student"
+              name="Students"
+              parent="menu_student_root"
+              action="action_student_management_student"/>
+
+    <!-- Courses menu -->
+    <menuitem id="menu_course"
+              name="Courses"
+              parent="menu_student_root"
+              action="action_student_management_course"/>
+</odoo>

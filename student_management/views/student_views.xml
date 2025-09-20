@@ -1,0 +1,115 @@
+<odoo>
+  <!-- LIST View -->
+  <record id="view_sm_student_list" model="ir.ui.view">
+    <field name="name">sm.student.list</field>
+    <field name="model">sm.student</field>
+    <field name="arch" type="xml">
+      <list string="Students" default_order="roll_no">
+        <field name="roll_no"/>
+        <field name="name"/>
+        <field name="email"/>
+        <field name="department"/>
+        <field name="dob"/>
+        <field name="age"/>
+        <field name="status"/>
+        <field name="course_count" widget="integer"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM View -->
+  <record id="view_sm_student_form" model="ir.ui.view">
+    <field name="name">sm.student.form</field>
+    <field name="model">sm.student</field>
+    <field name="arch" type="xml">
+      <form string="Student">
+        <header>
+          <!-- Smart Button for Courses -->
+          <button name="action_view_courses"
+                  type="object"
+                  class="oe_stat_button"
+                  icon="fa-book">
+            <field name="course_count" string="Courses" widget="statinfo"/>
+          </button>
+        </header>
+
+        <sheet>
+          <group>
+            <group>
+              <field name="roll_no" readonly="1"/>
+              <field name="name"/>
+              <field name="email"/>
+              <field name="department"/>
+              <field name="status"/>
+            </group>
+            <group>
+              <field name="dob"/>
+              <field name="age" readonly="1"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Courses">
+              <field name="course_ids" widget="many2many_tags"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- SEARCH View -->
+  <record id="view_sm_student_search" model="ir.ui.view">
+    <field name="name">sm.student.search</field>
+    <field name="model">sm.student</field>
+    <field name="arch" type="xml">
+      <search string="Search Students">
+        <field name="name"/>
+        <field name="roll_no"/>
+        <field name="department"/>
+        <field name="status"/>
+        <filter string="Has Courses" name="has_courses" domain="[('course_ids','!=',False)]"/>
+        <filter string="Active" name="filter_active" domain="[('status','=','active')]"/>
+        <filter string="Alumni" name="filter_alumni" domain="[('status','=','alumni')]"/>
+        <filter string="Graduated" name="filter_graduated" domain="[('status','=','graduated')]"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- GRAPH View -->
+  <record id="view_sm_student_graph" model="ir.ui.view">
+    <field name="name">sm.student.graph</field>
+    <field name="model">sm.student</field>
+    <field name="arch" type="xml">
+      <graph string="Students by Department" type="bar">
+        <field name="department" type="row"/>
+        <field name="id" type="measure"/>
+      </graph>
+    </field>
+  </record>
+
+  <!-- KANBAN View -->
+  <record id="view_sm_student_kanban" model="ir.ui.view">
+    <field name="name">sm.student.kanban</field>
+    <field name="model">sm.student</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_global_click">
+              <div>
+                <strong><field name="name"/></strong> (<field name="roll_no"/>)
+              </div>
+              <div>Email: <field name="email"/></div>
+              <div>Dept: <field name="department"/></div>
+              <div>Status: <field name="status"/></div>
+              <div>DOB: <field name="dob"/></div>
+              <div>Age: <field name="age"/></div>
+              <div>Courses: <field name="course_count"/></div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+</odoo>

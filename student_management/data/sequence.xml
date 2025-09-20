@@ -1,0 +1,11 @@
+<odoo>
+  <!-- Sequence for Student Roll Numbers -->
+  <record id="seq_student_roll" model="ir.sequence">
+    <field name="name">Student Roll Number</field>
+    <field name="code">sm.student</field>
+    <field name="prefix">STD</field>
+    <field name="padding">4</field>
+    <field name="number_next">1</field>
+    <field name="implementation">no_gap</field>
+  </record>
+</odoo>
